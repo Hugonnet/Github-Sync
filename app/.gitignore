@@ -1,0 +1,6 @@
+# Secrets locaux — ne jamais versionner
+.github-token
+.token
+
+# Certificats générés localement
+certs/

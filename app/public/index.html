@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ainsite — Sync GitHub</title>
+    <meta name="description" content="Synchronisation des dépôts Git avec GitHub" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- En-tête -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L4.5 13.5H11L10 22L19.5 10H13L13 2Z" fill="white" stroke="white"
+                            stroke-width="1.2" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Ainsite <span>Sync GitHub</span></h1>
+                    <p id="workspace-label">Chargement…</p>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button id="refresh-btn" class="btn btn-secondary" title="Récupérer l'état distant (fetch)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                        <path d="M21 3v6h-6" />
+                    </svg>
+                    Rafraîchir
+                </button>
+            </div>
+        </header>
+
+        <!-- Bandeau accès 5G (URL simple, sans QR code) -->
+        <div id="remote-banner" class="remote-banner card" hidden>
+            <div class="remote-banner-head">
+                <span class="remote-banner-title">🌍 Accès 5G</span>
+                <span id="remote-status" class="badge badge-neutral">Tunnel non démarré</span>
+            </div>
+            <div class="lan-url-row">
+                <code id="lan-url-remote">Tunnel non démarré</code>
+                <button id="copy-lan-remote" class="btn btn-ghost btn-sm">Copier le lien</button>
+            </div>
+            <div class="lan-cert-note" id="remote-hint">
+                💡 Pour activer l'accès 5G, lancez <strong>Ainsite Sync GitHub (5G).command</strong>.
+            </div>
+        </div>
+
+        <!-- Barre d'outils -->
+        <section class="toolbar card">
+            <label class="check-all">
+                <input type="checkbox" id="select-all" />
+                <span>Tout sélectionner</span>
+            </label>
+            <div class="toolbar-spacer"></div>
+            <span id="selection-count" class="selection-count">0 dépôt sélectionné</span>
+            <button id="github-import-btn" class="btn btn-secondary"
+                title="Vérifier et importer les dépôts présents sur GitHub">
+                ⬇️ Importer depuis GitHub
+            </button>
+            <button id="sync-btn" class="btn btn-primary" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                    <path d="M21 3v6h-6" />
+                </svg>
+                Synchroniser la sélection
+            </button>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats" id="stats">
+            <div class="stat card"><span class="stat-value" id="stat-total">0</span><span
+                    class="stat-label">Dépôts</span></div>
+            <div class="stat card"><span class="stat-value" id="stat-behind">0</span><span class="stat-label">En
+                    retard</span></div>
+            <div class="stat card"><span class="stat-value" id="stat-dirty">0</span><span class="stat-label">Modifs
+                    locales</span></div>
+            <div class="stat card"><span class="stat-value" id="stat-ok">0</span><span class="stat-label">À jour</span>
+            </div>
+        </section>
+
+        <!-- Liste des dépôts -->
+        <section class="repos" id="repos">
+            <div class="loading">Chargement des dépôts…</div>
+        </section>
+
+        <!-- Console -->
+        <section class="console card" id="console-card">
+            <div class="console-head">
+                <span class="console-dot"></span>
+                <span class="console-title">Journal de synchronisation</span>
+                <button id="clear-log" class="console-clear">Effacer</button>
+            </div>
+            <pre id="console" class="console-body"></pre>
+        </section>
+    </div>
+
+    <!-- Modale d'import depuis GitHub -->
+    <div id="github-modal" class="modal-overlay" hidden>
+        <div class="modal card github-modal">
+            <div class="github-modal-head">
+                <h3>⬇️ Importer depuis GitHub</h3>
+                <button id="close-github-modal" class="btn btn-ghost btn-sm" title="Fermer">✕</button>
+            </div>
+            <p class="modal-hint" id="github-modal-hint">Chargement des dépôts GitHub…</p>
+            <div class="github-toolbar">
+                <label class="check-all">
+                    <input type="checkbox" id="github-select-all" />
+                    <span>Tout sélectionner les dépôts absents</span>
+                </label>
+                <span id="github-selection-count" class="selection-count"></span>
+            </div>
+            <div id="github-repos" class="github-repos">
+                <div class="loading">Chargement…</div>
+            </div>
+            <div class="github-modal-actions">
+                <button id="github-import-selected" class="btn btn-primary" disabled>
+                    Importer la sélection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>

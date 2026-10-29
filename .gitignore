@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------------------
+# Secrets locaux — ne jamais versionner
+# ---------------------------------------------------------------------------
+app/.token
+app/.github-token
+
+# Certificats générés localement
+app/certs/
+
+# ---------------------------------------------------------------------------
+# État d'exécution (tunnel bore.pub, logs, PID) — spécifique à la machine
+# ---------------------------------------------------------------------------
+app/.remote-url
+app/.remote.pid
+app/.remote.log
+app/.cloudflared.log
+*.log
+
+# ---------------------------------------------------------------------------
+# Divers système / dépendances
+# ---------------------------------------------------------------------------
+node_modules/
+.DS_Store

@@ -1,0 +1,1211 @@
+/* ==========================================================================
+   Ainsite — Sync GitHub
+   Charte : dégradé #2563eb -> #f43f5e, fond #f9fafb, cartes blanches 16px,
+   police Inter, glassmorphism léger.
+   ========================================================================== */
+
+:root {
+    --brand-from: #2563eb;
+    --brand-to: #f43f5e;
+    --brand-gradient: linear-gradient(to right, #2563eb, #f43f5e);
+    --bg: #f9fafb;
+    --surface: #ffffff;
+    --border: #f3f4f6;
+    --border-strong: #e5e7eb;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --text-soft: #9ca3af;
+    --success-bg: #ecfdf5;
+    --success-text: #059669;
+    --info-bg: #eff6ff;
+    --info-text: #2563eb;
+    --warn-bg: #fff7ed;
+    --warn-text: #d97706;
+    --danger-bg: #fef2f2;
+    --danger-text: #dc2626;
+    --neutral-bg: #f3f4f6;
+    --neutral-text: #4b5563;
+    --radius-card: 16px;
+    --radius-ctl: 12px;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+.app {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+/* --- En-tête -------------------------------------------------------------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--brand-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    flex-shrink: 0;
+}
+
+.brand-logo svg {
+    width: 26px;
+    height: 26px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-text h1 span {
+    font-weight: 500;
+}
+
+.brand-text p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    word-break: break-all;
+}
+
+/* --- Cartes --------------------------------------------------------------- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Boutons -------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-ctl);
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+    white-space: nowrap;
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-primary {
+    background: var(--brand-gradient);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #374151;
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: transparent;
+    padding: 7px 12px;
+    font-size: 12.5px;
+}
+
+.btn-ghost:hover {
+    background: var(--neutral-bg);
+    color: var(--text);
+}
+
+/* --- Bandeau accès smartphone --------------------------------------------- */
+.lan-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-card);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.07), rgba(244, 63, 94, 0.05));
+    border: 1px solid #bfdbfe;
+    font-size: 13px;
+    color: #1e3a8a;
+    box-shadow: var(--shadow-sm);
+}
+
+.lan-banner[hidden] {
+    display: none !important;
+}
+
+.lan-qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.lan-qr {
+    width: 148px;
+    height: 148px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lan-qr svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.lan-qr-caption {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.lan-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lan-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.lan-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lan-tabs {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid #cbd5e1;
+    gap: 2px;
+}
+
+.lan-tab {
+    background: transparent;
+    border: none;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lan-tab:hover {
+    color: #1e40af;
+}
+
+.lan-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+}
+
+.lan-tab-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.lan-tab-content[hidden] {
+    display: none !important;
+}
+
+.lan-text {
+    color: #1e40af;
+    line-height: 1.45;
+}
+
+.lan-url-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lan-banner code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    word-break: break-all;
+    max-width: 100%;
+}
+
+.lan-cert-note {
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.4;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: inherit;
+    padding: 0;
+    margin-left: 4px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* Guide d'installation inline dans l'onglet PWA */
+.install-guide-inline {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.install-guide-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.install-guide-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.install-step {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.install-step-android {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.install-step-ios {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.install-step-os {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.install-step ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.install-step li {
+    margin-bottom: 4px;
+}
+
+.install-step-manual {
+    color: #475569;
+}
+
+/* Guide certificat CA */
+.cert-guide {
+    margin-top: 6px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cert-guide[hidden] {
+    display: none !important;
+}
+
+.cert-guide-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.cert-guide-col strong {
+    display: block;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.cert-guide-col ol {
+    margin: 0;
+    padding-left: 18px;
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cert-guide-col li {
+    margin-bottom: 4px;
+}
+
+/* Avertissement mobile HTTP */
+.mobile-warning {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-card);
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.mobile-warning[hidden] {
+    display: none !important;
+}
+
+.mobile-warning-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.mobile-warning-content {
+    flex: 1;
+    font-size: 13px;
+}
+
+.mobile-warning-content strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.mobile-warning-content p {
+    margin: 0 0 8px 0;
+}
+
+/* Modale iOS */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal {
+    background: #ffffff;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.modal h3 {
+    margin: 0 0 10px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.ios-steps {
+    margin: 12px 0;
+    padding-left: 20px;
+    color: #334155;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.ios-steps li {
+    margin-bottom: 8px;
+}
+
+.share-icon,
+.add-icon {
+    display: inline-block;
+    padding: 1px 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.modal-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* --- Bandeau accès 5G ----------------------------------------------------- */
+.remote-banner {
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.remote-banner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.remote-banner-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* --- Modale d'import GitHub ------------------------------------------------ */
+.github-modal {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+}
+
+.github-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.github-modal-head h3 {
+    margin: 0;
+}
+
+.github-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px 0 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-strong);
+}
+
+.github-repos {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 120px;
+    max-height: 52vh;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.github-repo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.github-repo:last-child {
+    border-bottom: none;
+}
+
+.github-repo:hover {
+    background: #eef2ff;
+}
+
+.github-repo.imported {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.github-repo input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--brand-from);
+    flex-shrink: 0;
+}
+
+.github-repo-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.github-repo-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.github-repo-desc {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.github-repo-meta {
+    font-size: 11.5px;
+    color: var(--text-soft);
+    margin-top: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    word-break: break-all;
+}
+
+.github-repo-badges {
+    flex-shrink: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.github-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+/* --- Barre d'outils ------------------------------------------------------- */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+.toolbar-spacer {
+    flex: 1;
+}
+
+.check-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    user-select: none;
+}
+
+.selection-count {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* --- Statistiques --------------------------------------------------------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* --- Liste des dépôts ----------------------------------------------------- */
+.repos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.loading {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.repo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease-in-out;
+}
+
+.repo:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+}
+
+.repo.selected {
+    border-color: #c7d2fe;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.repo.syncing {
+    border-color: #bfdbfe;
+    background: #f8fbff;
+}
+
+.repo.done {
+    border-color: #a7f3d0;
+}
+
+.repo.failed {
+    border-color: #fecaca;
+}
+
+.repo-check {
+    flex-shrink: 0;
+}
+
+.repo-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.repo-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.repo-name .repo-icon {
+    color: var(--text-soft);
+    flex-shrink: 0;
+}
+
+.repo-name .repo-icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.repo-meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.repo-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-ok {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.badge-behind {
+    background: var(--info-bg);
+    color: var(--info-text);
+}
+
+.badge-ahead {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.badge-dirty {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.badge-error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.badge-neutral {
+    background: var(--neutral-bg);
+    color: var(--neutral-text);
+}
+
+.repo-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* --- Cases à cocher ------------------------------------------------------- */
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease-in-out;
+    flex-shrink: 0;
+}
+
+input[type="checkbox"]:hover {
+    border-color: #9ca3af;
+}
+
+input[type="checkbox"]:checked {
+    background: var(--brand-gradient);
+    border-color: transparent;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* --- Console -------------------------------------------------------------- */
+.console {
+    overflow: hidden;
+}
+
+.console-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.console-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brand-gradient);
+}
+
+.console-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    flex: 1;
+}
+
+.console-clear {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-family: inherit;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.console-clear:hover {
+    background: var(--neutral-bg);
+    color: var(--text);
+}
+
+.console-body {
+    margin: 0;
+    padding: 16px 18px;
+    min-height: 120px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #0b1020;
+    color: #cbd5e1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.console-body .l-repo {
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+.console-body .l-ok {
+    color: #6ee7b7;
+}
+
+.console-body .l-warn {
+    color: #fcd34d;
+}
+
+.console-body .l-err {
+    color: #fca5a5;
+}
+
+.console-body .l-dim {
+    color: #64748b;
+}
+
+/* --- Toast ---------------------------------------------------------------- */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #111827;
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: var(--radius-ctl);
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+    z-index: 100;
+    max-width: 90vw;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+    background: linear-gradient(to right, #059669, #10b981);
+}
+
+.toast.error {
+    background: linear-gradient(to right, #dc2626, #f43f5e);
+}
+
+/* --- Animation ------------------------------------------------------------ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.repo {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.spin {
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 720px) {
+    .app {
+        padding: 16px 14px 48px;
+    }
+
+    /* En-tête empilé */
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .brand-logo svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .brand-text {
+        min-width: 0;
+    }
+
+    .brand-text h1 {
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+        justify-content: flex-end;
+    }
+
+    /* Sur mobile (utilisateur du smartphone), afficher le bandeau si visible */
+    .lan-banner {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .lan-qr-container {
+        display: none;
+        /* QR code inutile quand on est déjà sur mobile */
+    }
+
+    .lan-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lan-tabs {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .lan-tab {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
+    .install-guide-steps {
+        grid-template-columns: 1fr;
+    }
+
+    /* Barre d'outils */
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .toolbar-spacer {
+        display: none;
+    }
+
+    .selection-count {
+        order: 3;
+        width: 100%;
+    }
+
+    .btn {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    /* Statistiques */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 12px 14px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    /* Dépôts */
+    .repo {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .repo-main {
+        flex-basis: 100%;
+    }
+
+    .repo-badges {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .repo-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .console-body {
+        font-size: 11.5px;
+    }
+}
