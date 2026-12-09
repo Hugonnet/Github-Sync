@@ -17,6 +17,9 @@ avec GitHub :
 | [`sync-github-repos.sh`](sync-github-repos.sh) | Script de synchronisation en ligne de commande |
 | [`install.sh`](install.sh) | Installe l'agent `launchd` hebdomadaire |
 | [`uninstall.sh`](uninstall.sh) | Désinstalle l'agent |
+| [`verify-github-repos.sh`](verify-github-repos.sh) | Vérifie (lecture seule) que le local est identique à GitHub |
+| [`install-verify.sh`](install-verify.sh) | Installe l'agent `launchd` de vérification quotidienne |
+| [`uninstall-verify.sh`](uninstall-verify.sh) | Désinstalle l'agent de vérification |
 | `README.md` | Cette documentation |
 
 ---
@@ -200,6 +203,69 @@ ls -lt ~/Library/Logs/github-sync/               # consulter les logs
 ```bash
 bash "ANTIGRAVITY/GITHUB-SYNC/uninstall.sh"
 ```
+
+---
+
+## 4. Vérification quotidienne (local = GitHub ?)
+
+Une routine de **contrôle en lecture seule** qui vérifie, chaque matin, que
+chaque dépôt local est **identique** à sa version sur GitHub. Elle ne modifie,
+ne commite, ne pousse et ne supprime **jamais** rien.
+
+### Ce qui est vérifié
+
+Pour chaque dépôt, le script compare l'arbre de travail local à la branche
+distante `origin/<branche>` et signale :
+
+- les **commits locaux absents de GitHub** (en avance) ;
+- les **commits GitHub absents en local** (en retard) ;
+- les **fichiers suivis** modifiés / ajoutés / supprimés localement ;
+- les **fichiers non suivis** (présents en local, absents de GitHub).
+
+Un dépôt est déclaré **`✓ IDENTIQUE`** uniquement si tout est aligné.
+
+### Exécution manuelle
+
+```bash
+bash "ANTIGRAVITY/GITHUB-SYNC/verify-github-repos.sh"
+```
+
+Le rapport est écrit dans `~/Library/Logs/github-sync/verify-<date>.log`
+(et recopié dans `verify-latest.log`). Une **notification macOS** s'affiche :
+« Tous les dépôts sont identiques à GitHub » ou un avertissement en cas d'écart.
+
+Le code de sortie vaut `0` si tout est identique, `1` sinon (pratique pour un
+usage dans un script ou une CI).
+
+### Installation de la routine matinale automatique
+
+```bash
+# Par défaut : tous les jours à 08:00
+bash "ANTIGRAVITY/GITHUB-SYNC/install-verify.sh"
+
+# Personnaliser l'heure (ex. 07:30)
+HOUR=7 MINUTE=30 bash "ANTIGRAVITY/GITHUB-SYNC/install-verify.sh"
+```
+
+L'agent est installé dans `~/Library/LaunchAgents/com.ainsite.github-verify.plist`.
+
+### Vérifier / piloter l'agent
+
+```bash
+launchctl list | grep com.ainsite.github-verify   # est-il chargé ?
+launchctl start com.ainsite.github-verify          # exécution immédiate
+cat ~/Library/Logs/github-sync/verify-latest.log   # dernier rapport
+```
+
+### Désinstallation
+
+```bash
+bash "ANTIGRAVITY/GITHUB-SYNC/uninstall-verify.sh"
+```
+
+> 💡 Cette routine est **complémentaire** de la synchronisation (sections 1–3) :
+> la synchronisation *aligne* le local sur GitHub, la vérification *contrôle*
+> que l'alignement est bien effectif.
 
 ---
 
