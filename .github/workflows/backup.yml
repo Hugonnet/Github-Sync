@@ -1,0 +1,27 @@
+# Modèle de workflow GitHub Actions compatible avec le bouton du Dashboard Ainsitenet
+# À copier dans .github/workflows/backup.yml du dépôt GitHub concerné.
+name: Weekly Backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0" # Tous les dimanches à 03h00 UTC
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Archive repository
+        run: |
+          mkdir -p _backup
+          zip -r "_backup/${GITHUB_REPOSITORY#*/}-$(date +%F).zip" . -x ".git/*" "_backup/*"
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-backup
+          path: _backup/*.zip
+          retention-days: 30
